@@ -77,7 +77,7 @@ const FAQ = [
   { q: "Can I leave the building while my kids are in The Window?", a: "No. You stay in the building the whole time. That is the rule, every time." },
   { q: "What comes with the $9 day pass?", a: "The gym, the infrared sauna, and the second floor: the Gaming Room, The Hive coworking space, and the Voice Vault podcast room." },
   { q: "What is the difference between the two memberships?", a: "Same access to everything. $65 a month gets you in from 7 AM to 9 PM. $89 a month gets you in any hour, 24/7." },
-  { q: "When can I start?", a: "We open the doors when every approval is in hand. Not a day before. Get on the list and you hear it first." },
+  { q: "When can I start?", a: "Now. The gym is open. Stop at the front desk, or leave your info here and a real person from A-Z reaches out." },
 ];
 
 const jsonLd = {
@@ -134,7 +134,7 @@ export default function GymPage() {
             </p>
             <div className="mt-9 flex flex-col gap-3.5 sm:flex-row lg:flex-col xl:flex-row">
               <button type="button" onClick={() => scrollTo("join")} className={`${btnPrimary} whitespace-nowrap`}>
-                Get on the gym list <ArrowDown className="h-5 w-5" aria-hidden="true" />
+                Join the gym <ArrowDown className="h-5 w-5" aria-hidden="true" />
               </button>
               <button type="button" onClick={() => scrollTo("inside")} className={`${btnGhost} whitespace-nowrap`}>
                 See inside the gym
@@ -447,10 +447,10 @@ export default function GymPage() {
       <section id="join" className="scroll-mt-20 bg-az-paper pb-20 text-az-ink md:pb-28">
         <div className="mx-auto flex max-w-[1280px] flex-col gap-12 border-t border-az-paperline px-5 pt-16 md:px-6 md:pt-20 lg:flex-row">
           <div className="min-w-0 lg:flex-1">
-            <p className="az-eyebrow mb-5 !text-az-golddark">Get on the list</p>
-            <h2 className="az-display text-[48px] text-az-ink md:text-[80px]">Hear first when the gym opens.</h2>
+            <p className="az-eyebrow mb-5 !text-az-golddark">Join the gym</p>
+            <h2 className="az-display text-[48px] text-az-ink md:text-[80px]">Start this week.</h2>
             <p className="mt-6 text-[18px] leading-relaxed text-az-onpaper">
-              We open the doors when every approval is in hand. Not a day before. Tell us how you want to use the gym and a real person from A-Z reaches out. Nothing automated.
+              The gym is open. Tell us how you want to use it and a real person from A-Z reaches out. Nothing automated.
             </p>
           </div>
           <div className="min-w-0 lg:flex-[1.3]">

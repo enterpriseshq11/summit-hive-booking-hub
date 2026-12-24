@@ -6,18 +6,12 @@ import { SITE_CONFIG } from "@/config/siteConfig";
 import { AzVideo, AI_LINE } from "@/components/az/AzVideo";
 import { Reveal } from "@/components/az/Reveal";
 import { MEDIA, FAMILY_HUB_URL, AZ_ESTATES_URL, SITE_URL, OG_IMAGE } from "@/components/az/media";
+import { AzBuilding } from "@/components/az/building-scroll/AzBuilding";
 
 const btnPrimary =
   "inline-flex min-h-[54px] items-center justify-center gap-2 rounded-md bg-az-gold px-7 text-[17px] font-semibold text-az-ink transition-colors hover:bg-az-goldlight";
 const btnGhost =
   "inline-flex min-h-[54px] items-center justify-center gap-2 rounded-md border-[1.5px] border-[rgba(243,237,226,0.5)] px-7 text-[17px] font-semibold text-az-paper transition-colors hover:border-az-goldlight hover:text-az-goldlight";
-
-const FLOORS = [
-  { n: "03", name: "Third floor.", text: "Open floor. Bring a plan and we will talk." },
-  { n: "02", name: "Second floor.", text: "The Hive Coworking, Voice Vault Recording Studio, and the upstairs rooms of The Family Hub Landing Zone." },
-  { n: "01", name: "First floor.", text: "The Family Hub Landing Zone. The whole floor." },
-  { n: "G", name: "Ground floor.", text: "Zero Gravity Fitness, Elevated by Elyse, and more of The Family Hub Landing Zone." },
-];
 
 const LANES = [
   { icon: Dumbbell, title: "Personal trainers", text: "Train your clients inside Zero Gravity Fitness on the ground floor. You run your book. We run the building." },
@@ -28,11 +22,11 @@ const LANES = [
 
 type Biz = { tag: string; name: string; text: string; cta: string; href?: string; to?: string; variant?: "anchor" | "dashed" };
 const BUSINESSES: Biz[] = [
-  { tag: "The anchor · Floors G, 1, 2", name: "The Family Hub Landing Zone", text: "Family venue for every age. Get on the list to hear first.", cta: "Visit thelandingzonewapak.com", href: FAMILY_HUB_URL, variant: "anchor" },
+  { tag: "The anchor · Floors G, 1, 2", name: "The Family Hub Landing Zone", text: "Indoor play for every age, right on Auglaize Street. Open Wednesday through Sunday.", cta: "Visit thelandingzonewapak.com", href: FAMILY_HUB_URL, variant: "anchor" },
   { tag: "Ground floor", name: "Zero Gravity Fitness", text: "The gym in the building. Work out while your kids play, or come on your own.", cta: "See how it works", to: "/gym" },
   { tag: "Second floor", name: "The Hive Coworking", text: "Private offices and shared workspace downtown.", cta: "See open offices", to: "/the-hive" },
   { tag: "Second floor", name: "Voice Vault Recording Studio", text: "Book studio time for your podcast, voiceover, or music.", cta: "Book studio time", to: "/book-voice-vault" },
-  { tag: "Ground floor · The Vault", name: "Elevated by Elyse", text: "The gift shop inside The Vault. Opens with The Family Hub Landing Zone.", cta: "Learn more", to: "/shop/elevated-by-elyse" },
+  { tag: "Second floor", name: "Elevated by Elyse", text: "Elyse's store. Purses, watches and gifts, hand picked.", cta: "Learn more", to: "/shop/elevated-by-elyse" },
   { tag: "In the works", name: "The Spa", text: "Tanning is in the works. The infrared sauna comes with every gym pass. Leave your info and we will tell you when tanning is ready.", cta: "Get notified", to: "/spa", variant: "dashed" },
   { tag: "Ohio and Kentucky", name: "A-Z Mobile Home Enterprises", text: "Mobile homes bought, renovated, and sold across Ohio and Kentucky.", cta: "Visit A-Z Estates", href: AZ_ESTATES_URL },
 ];
@@ -96,7 +90,7 @@ export default function HomePage() {
   }, [hash]);
 
   return (
-    <div className="az-site overflow-x-hidden">
+    <div className="az-site overflow-x-clip">
       <SEOHead
         title="A-Z Enterprises | 10 W. Auglaize St., Downtown Wapakoneta"
         description="A-Z Enterprises owns and runs 10 W. Auglaize St., home of The Family Hub Landing Zone and room for businesses that want to grow downtown."
@@ -144,6 +138,9 @@ export default function HomePage() {
         <p className="absolute inset-x-0 bottom-3 px-5 text-center text-[12px] text-[rgba(243,237,226,0.66)]">{AI_LINE}</p>
       </section>
 
+      {/* THE BUILDING, 3D scroll tour */}
+      <AzBuilding />
+
       {/* PROOF STRIP */}
       <section className="border-y border-[rgba(227,168,58,0.18)] bg-az-ink2">
         <div className="mx-auto grid max-w-[1280px] gap-8 px-5 py-10 sm:grid-cols-2 md:px-6 lg:grid-cols-4">
@@ -161,49 +158,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* THE BUILDING */}
-      <section id="building" className="scroll-mt-20 py-24 md:py-32">
-        <div className="mx-auto flex max-w-[1280px] flex-col gap-14 px-5 md:px-6 lg:flex-row lg:items-center">
-          <Reveal className="min-w-0 lg:flex-[1]">
-            <p className="az-eyebrow mb-5">The building</p>
-            <h2 className="az-display text-[52px] md:text-[80px]">
-              One building.
-              <br />
-              Four floors.
-              <br />
-              <span className="mt-2 block font-azi text-[0.56em] font-normal normal-case italic leading-[1.15] text-az-goldlight">One family running it.</span>
-            </h2>
-            <p className="mt-6 text-[19px] leading-[1.65] text-az-body">
-              About 24,000 square feet over four levels, with an elevator to every floor. The Family Hub Landing Zone runs through three of them. The rest is fitness, offices, a recording studio, a shop, and open space waiting on the right plan.
-            </p>
-            <ul className="mt-8 border-t border-[rgba(227,168,58,0.22)]">
-              {FLOORS.map((f) => (
-                <li key={f.n} className="flex gap-5 border-b border-[rgba(227,168,58,0.22)] py-4">
-                  <span className="az-display w-11 shrink-0 text-[30px] font-extrabold text-az-gold">{f.n}</span>
-                  <span className="text-[17px] leading-normal text-az-paper">
-                    <b className="font-semibold">{f.name}</b> {f.text}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-          <Reveal className="min-w-0 lg:flex-[1.35]" delay={120}>
-            <figure>
-              <div className="overflow-hidden rounded-[10px] border border-[rgba(227,168,58,0.3)] bg-az-ink">
-                <AzVideo
-                  src={MEDIA.building.src}
-                  webm={MEDIA.building.webm}
-                  poster={MEDIA.building.poster}
-                  label="Animated cross-section of the four floors at 10 W. Auglaize St., showing The Family Hub Landing Zone across three floors and room for new businesses"
-                  className="block aspect-video w-full object-cover"
-                />
-              </div>
-              <figcaption className="mt-3 text-[13px] leading-normal text-az-muted">Illustration. Not to scale. {AI_LINE}</figcaption>
-            </figure>
-          </Reveal>
-        </div>
-      </section>
-
       {/* THE ANCHOR */}
       <section className="relative bg-az-ink2 py-24 md:py-28">
         <div className="az-spectrum-bg absolute inset-x-0 top-0 h-[3px]" aria-hidden="true" />
@@ -216,12 +170,12 @@ export default function HomePage() {
               Landing Zone
             </h2>
             <p className="mt-6 max-w-[620px] text-[19px] leading-[1.65] text-az-body">
-              A family venue built for every age under one roof, from toddlers to teenagers to the grandparents who bring them. It is the reason families will be walking these halls, and the heart of everything else in the building.
+              A family venue built for every age under one roof, from toddlers to teenagers to the grandparents who bring them. It is the reason families are walking these halls, and the heart of everything else in the building.
             </p>
             <p className="mt-5 font-azi text-[22px] italic text-az-goldlight">Small Steps. Giant Memories. Built For Every Family.</p>
           </Reveal>
           <Reveal className="w-full rounded-[10px] border border-[rgba(243,237,226,0.22)] bg-az-ink p-8 lg:max-w-[420px]" delay={120}>
-            <p className="text-[18px] leading-relaxed text-az-paper">We open the doors when every approval is in hand. Not a day before. Get on the list and you hear it first.</p>
+            <p className="text-[18px] leading-relaxed text-az-paper">The doors are open. Come play Wednesday through Sunday.</p>
             <a href={FAMILY_HUB_URL} target="_blank" rel="noopener noreferrer" className={`${btnGhost} mt-6 w-full whitespace-nowrap px-5 text-[15px]`}>
               Visit The Family Hub Landing Zone <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </a>
