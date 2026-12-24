@@ -77,7 +77,7 @@ export function InquiryForm({ kind, submitLabel }: InquiryFormProps) {
           {kind === "build"
             ? "A real person from A-Z will call you. Thank you for thinking about building here."
             : kind === "gym"
-              ? "You are on the list for Zero Gravity Fitness. A real person from A-Z will reach out."
+              ? "Thanks. We have your info for Zero Gravity Fitness. A real person from A-Z will reach out."
               : "We will reach out when The Spa is ready. Thank you."}
         </p>
       </div>
@@ -98,7 +98,7 @@ export function InquiryForm({ kind, submitLabel }: InquiryFormProps) {
       noValidate
       onSubmit={onSubmit}
       className="relative grid gap-5 rounded-xl border border-az-paperline bg-az-paper2 p-6 sm:grid-cols-2 md:p-9"
-      aria-label={kind === "build" ? "Tell us what you want to build" : kind === "gym" ? "Get on the gym list" : "Tell me when The Spa is ready"}
+      aria-label={kind === "build" ? "Tell us what you want to build" : kind === "gym" ? "Join the gym" : "Tell me when The Spa is ready"}
     >
       <div className="flex flex-col gap-2">
         <label className="text-[14px] font-semibold text-az-ink" htmlFor={id("fullName")}>Full name</label>
@@ -205,7 +205,7 @@ export function InquiryForm({ kind, submitLabel }: InquiryFormProps) {
       <div className="flex flex-col gap-3 sm:col-span-2">
         <button type="submit" disabled={status === "sending"}
           className="inline-flex min-h-[54px] w-full items-center justify-center rounded-md bg-az-ink px-8 text-[17px] font-semibold text-az-goldlight transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto sm:self-start">
-          {status === "sending" ? "Sending" : submitLabel ?? (kind === "build" ? "Send it" : kind === "gym" ? "Put me on the list" : "Tell me when it is ready")}
+          {status === "sending" ? "Sending" : submitLabel ?? (kind === "build" ? "Send it" : kind === "gym" ? "Send it" : "Tell me when it is ready")}
         </button>
         {status === "failed" && (
           <p role="alert" className="text-[15px] font-medium text-[#A3261B]">

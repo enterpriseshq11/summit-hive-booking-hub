@@ -124,6 +124,7 @@ export function BuildingScroll({ floors, label, intro, finale, id, className = "
     <section
       ref={section} id={id} aria-label={label}
       className={`bscroll ${className}`} data-flat={flat} data-ready={ready}
+      data-riding={!flat && step.chapter > 0 && step.chapter < last}
       style={{ "--bs-screens": timeline.length + 1 } as CSSProperties}
     >
       <div className="bscroll__stage" ref={stage}>

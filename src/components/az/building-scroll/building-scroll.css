@@ -99,3 +99,6 @@
   --bs-card: rgba(17, 15, 11, .95); --bs-line: rgba(227, 168, 58, .32); --bs-well: #16130e; --bs-radius: 10px; --bs-display: "Big Shoulders Display", Oswald, Impact, sans-serif;
   --bs-case: uppercase; --bs-heavy: 900; --bs-track: .005em;
 }
+
+/* On a phone the chat bubble would sit on the room buttons, so it steps aside during the ride and comes back after. */
+@media (max-width: 860px) { body:has(.bscroll[data-riding="true"]) chat-widget { display: none !important; } }
