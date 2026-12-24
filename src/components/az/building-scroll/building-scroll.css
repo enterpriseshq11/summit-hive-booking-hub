@@ -100,5 +100,5 @@
   --bs-case: uppercase; --bs-heavy: 900; --bs-track: .005em;
 }
 
-/* On a phone the chat bubble would sit on the room buttons, so it steps aside during the ride and comes back after. */
-@media (max-width: 860px) { body:has(.bscroll[data-riding="true"]) chat-widget { display: none !important; } }
+/* The chat steps aside during the ride and comes back after. */
+body:has(.bscroll[data-riding="true"]) chat-widget { display: none !important; }
